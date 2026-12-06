@@ -1,6 +1,8 @@
 module Main where
 
 import Syntax
+import Eval
+import System.IO
 
 {-
 PipScript Example Program 1 (Raider Encounter):
@@ -27,7 +29,7 @@ QUEST "Raider Encounter" {
 -}
 
 p1 :: Program
-p1 = Quest "Raider Encounter"
+p1 = Program [ Quest "Raider Encounter"
     [ Special "health" 100
     , Special "strength" 8
     , Say "A raider approaches!"
@@ -43,7 +45,7 @@ p1 = Quest "Raider Encounter"
         [ Option "Search" [Say "You found 25 caps!"]
         , Option "Leave" [Say "You walk away."]
         ]
-    ]
+    ] ]
 
 {-
 PipScript Example Program 2 (Diamond City Market):
@@ -69,7 +71,7 @@ QUEST "Diamond City Market" {
 -}
 
 p2 :: Program
-p2 = Quest "Diamond City Market"
+p2 = Program [ Quest "Diamond City Market"
     [ Special "caps" 100
     , Say "Welcome to the market!"
     , Choice
@@ -88,12 +90,71 @@ p2 = Quest "Diamond City Market"
             , Say "You earned 15 caps!"
             ]
         ]
+    ] ]
+
+{-
+PipScript Example Program 3 (two quests, caps carry over):
+
+QUEST "Scavenger Run" {
+    SPECIAL caps = 10;
+    CHOICE {
+        "Search the ruins" -> {
+            SET caps = caps + 50;
+            SAY "You found 50 caps!";
+        }
+        "Head home" -> {
+            SAY "You found nothing.";
+        }
+    }
+}
+
+QUEST "Doctor Visit" {
+    IF caps >= 50 {
+        SET caps = caps - 50;
+        SAY "The doctor patches you up.";
+    } ELSE {
+        SAY "Come back with more caps.";
+    }
+}
+-}
+
+p3 :: Program
+p3 = Program
+    [ Quest "Scavenger Run"
+        [ Special "caps" 10
+        , Choice
+            [ Option "Search the ruins"
+                [ Set "caps" (Plus (Variable "caps") (Single (Number 50)))
+                , Say "You found 50 caps!"
+                ]
+            , Option "Head home" [ Say "You found nothing." ]
+            ]
+        ]
+    , Quest "Doctor Visit"
+        [ IfElse (Compare
+                     (Single (Variable "caps"))
+                     GreaterEqual
+                     (Single (Number 50)))
+            [ Set "caps" (Minus (Variable "caps") (Single (Number 50)))
+            , Say "The doctor patches you up."
+            ]
+            [ Say "Come back with more caps." ]
+        ]
     ]
+
+-- Print a program in PipScript syntax, then play it.
+demo :: String -> Program -> IO ()
+demo title program = do
+    putStrLn ("===== " ++ title ++ " =====")
+    printProgram program
+    putStrLn ""
+    putStrLn "----- Running -----"
+    runProgram program
+    putStrLn ""
 
 main :: IO ()
 main = do
-    putStrLn "First program:"
-    printProgram p1
-    putStrLn ""
-    putStrLn "Second program:"
-    printProgram p2
+    hSetBuffering stdout NoBuffering
+    demo "Program 1" p1
+    demo "Program 2" p2
+    demo "Program 3" p3

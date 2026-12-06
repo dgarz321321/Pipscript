@@ -3,7 +3,7 @@ PipScript: a small language for writing text-based RPG quests.
 Context-Free Grammar: G = (V, T, S, P)
 
 V = {
-  <PROGRAM>, <QUEST>, <STATEMENTS>, <STATEMENT>, <SAY>,
+  <PROGRAM>, <QUESTS>, <QUEST>, <STATEMENTS>, <STATEMENT>, <SAY>,
   <SPECIAL>, <SET>, <IF>, <CHOICE>, <OPTIONS>, <OPTION>,
   <CONDITION>, <COMPARE>, <EXPRESSION>, <VALUE>,
   <NAME>, <NAME_TAIL>, <NUMBER>, <UNSIGNED>, <DIGIT_TAIL>,
@@ -23,7 +23,8 @@ quoted strings are significant. Keywords are treated as reserved tokens.
 S = <PROGRAM>
 
 P = {
-  <PROGRAM>       -> <QUEST>
+  <PROGRAM>       -> <QUEST> <QUESTS>
+  <QUESTS>        -> <QUEST> <QUESTS> | ε
   <QUEST>         -> "QUEST" <STRING> "{" <STATEMENTS> "}"
   <STATEMENTS>    -> <STATEMENT> <STATEMENTS> | ε
   <STATEMENT>     -> <SAY> | <SPECIAL> | <SET> | <IF> | <CHOICE>

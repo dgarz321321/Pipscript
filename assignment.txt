@@ -1,0 +1,155 @@
+Mid-Sem Milestone (15 points)
+For this milestone, you will present the progress you have made in designing your own programming language. Your goal is to develop a language with a clear purpose, define its syntax formally, and demonstrate how programs in your language can be represented using Haskell.
+
+Requirements:
+
+1. Language Design and Motivation
+
+Begin by introducing your programming language.
+
+What is the purpose of your language?
+What domain or types of problems is it designed for?
+Why did you choose this particular design?
+What are the main features and constructs supported by your language?
+Your language should have a clearly defined purpose, and you should be able to justify your design decisions.
+
+2. Context-Free Grammar (CFG)
+
+Provide a CFG that formally defines the syntax of your language.
+
+Clearly define your production rules, nonterminals, and terminals.
+Make sure your grammar supports the features you want your language to have.
+Be prepared to explain your grammar and justify your design choices.
+This is the primary focus of your evaluation. I will be looking at how well you have designed your language, the correctness and completeness of your grammar, and your ability to explain your decisions.
+
+3. Abstract Syntax Tree (AST)
+
+Implement the AST of your language in Haskell using algebraic data types.
+
+Your AST should correspond to the constructs defined in your CFG.
+Define the necessary data types and constructors to represent programs in your language.
+4. Show Instances
+
+Implement the necessary Show instances to display your language constructs in a readable format that follows your language's syntax.
+
+5. Two Example Programs
+
+Create two different example programs that demonstrate features of your language.
+
+For each program, provide:
+
+The program written as a string/text in your language's syntax.
+The equivalent Haskell representation using your AST constructors.
+Your examples should demonstrate meaningful functionality and should be consistent with your CFG.
+
+Haskell Files
+
+Bring the following files to your presentation:
+
+Syntax.hs – Your CFG (as comments), AST definitions, and Show instances.
+
+Examples.hs – Two example programs represented using your AST (e.g., p1 and p2), along with a main function.
+
+Your main function should print both programs (p1 and p2) using your Show instances, so that the output resembles the original programs written in your language.
+
+You may refer to the examples we developed together in class available in the folder here.
+
+Presentation
+
+During your presentation, you should be prepared to:
+
+Introduce your language, its purpose, and its intended domain.
+Present and explain your CFG.
+Show how your AST corresponds to your grammar.
+Walk through your two example programs, both in your language's syntax and in Haskell.
+Run your main function to print both example programs.
+Answer questions about your design decisions.
+Reserve a presentation slot using the following link: MidSemSchedule.xlsx
+
+Evaluation Emphasis
+The main objective of this milestone is to demonstrate that you can design a programming language and formally describe its syntax using a context-free grammar.
+
+Your Haskell implementation is intended to help demonstrate that your grammar can be translated into a structured representation of programs.
+
+Focus on creating a coherent language, explaining its design, and demonstrating that your examples are valid according to your grammar.
+
+Use of AI
+You are permitted to use AI tools to assist with the Haskell implementation of your language, including defining algebraic data types, implementing Show instances, and debugging code.
+
+You may also use AI to help understand concepts, explore ideas, and receive feedback on your grammar. However, the language design and CFG must reflect your own understanding and design decisions, as these are the primary focus of your evaluation.
+
+You are expected to understand and be able to explain all submitted work, including any AI-generated code.
+
+Final Milestone
+Reserve Slot in the same sheet: Upcoming...
+
+Final Project Presentation Rubric — Language Design (20 pts)
+1. Incorporation of Mid-Semester Feedback (5 pts)
+Goal: The final submission reflects meaningful updates based on instructor feedback.
+
+Full Credit (5 pts):
+
+Consistency between CFG and AST:
+Any added/modified language features appear in both CFG and Haskell AST
+Example programs updated:
+Reflect current language design (no outdated constructs)
+Missing components added:
+CFG examples included (if previously missing)
+Custom Show instances implemented:
+Not just deriving Show
+Includes a clean, readable pretty-print / print program function
+Partial Credit (2–4 pts):
+
+Some feedback addressed, but:
+Inconsistencies between CFG and AST remain, or
+Examples partially updated, or
+Show instances still minimal / incomplete
+Little to No Credit (0–1 pt):
+
+Feedback largely ignored or minimally addressed
+2. Evaluator Implementation & Execution (7.5 pts)
+Goal: A working interpreter/evaluator demonstrating the language.
+
+Full Credit (7.5 pts):
+
+Code compiles without errors
+main() function exists
+Program:
+Prints at least one example program (using custom pretty printer)
+Evaluates that program
+Evaluator handles the core features of the language correctly
+Partial Credit (3–6 pts):
+
+Minor issues:
+Compiles but evaluator incomplete, or
+main() exists but missing either printing or evaluation, or
+Limited functionality demonstrated
+Little to No Credit (0–2 pts):
+
+Does not compile, or
+No meaningful evaluator demonstration
+3. Q&A / Conceptual Understanding (7.5 pts)
+Goal: Demonstrate understanding of the language design and implementation.
+
+Students may be asked questions such as:
+
+Expressiveness:
+“Is this program possible in your language?” (and why)
+Code Understanding:
+Explain a function or block of code (1–2 sentence explanation)
+Haskell Usage:
+Explain imported functions or built-in functions used
+Full Credit (7.5 pts):
+
+Clear, correct explanations
+Demonstrates strong understanding of:
+Language capabilities
+Implementation choices
+Answers are concise and accurate (no jargon required)
+Partial Credit (3–6 pts):
+
+Some correct understanding, but:
+Explanations are incomplete, vague, or partially incorrect
+Little to No Credit (0–2 pts):
+
+Unable to explain code or language behavior

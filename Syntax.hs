@@ -1,12 +1,14 @@
 module Syntax where
 
+import Data.List (intercalate)
+
 {-
 PipScript: a small language for writing text-based RPG quests.
 
 Context-Free Grammar: G = (V, T, S, P)
 
 V = {
-  <PROGRAM>, <QUEST>, <STATEMENTS>, <STATEMENT>, <SAY>,
+  <PROGRAM>, <QUESTS>, <QUEST>, <STATEMENTS>, <STATEMENT>, <SAY>,
   <SPECIAL>, <SET>, <IF>, <CHOICE>, <OPTIONS>, <OPTION>,
   <CONDITION>, <COMPARE>, <EXPRESSION>, <VALUE>,
   <NAME>, <NAME_TAIL>, <NUMBER>, <UNSIGNED>, <DIGIT_TAIL>,
@@ -26,7 +28,8 @@ quoted strings are significant. Keywords are treated as reserved tokens.
 S = <PROGRAM>
 
 P = {
-  <PROGRAM>       -> <QUEST>
+  <PROGRAM>       -> <QUEST> <QUESTS>
+  <QUESTS>        -> <QUEST> <QUESTS> | ε
   <QUEST>         -> "QUEST" <STRING> "{" <STATEMENTS> "}"
   <STATEMENTS>    -> <STATEMENT> <STATEMENTS> | ε
   <STATEMENT>     -> <SAY> | <SPECIAL> | <SET> | <IF> | <CHOICE>
@@ -79,8 +82,10 @@ by a built-in Haskell value (for example, <STRING> is String).
 -}
 
 -- Abstract Syntax Tree (AST)
--- A program has one named quest containing zero or more statements.
-data Program = Quest String [Stmt]
+-- A program has one or more quests. Each quest has a name and statements.
+newtype Program = Program [Quest]
+
+data Quest = Quest String [Stmt]
 
 data Stmt
     = Say String
@@ -111,7 +116,11 @@ data Value
     | Number Integer
 
 -- Custom Show instances print PipScript syntax, not constructor names.
+-- Quests are printed in order with a blank line between them.
 instance Show Program where
+    show (Program quests) = intercalate "\n\n" (map show quests)
+
+instance Show Quest where
     show (Quest name statements) =
         "QUEST " ++ show name ++ " {\n"
         ++ printStatements 1 statements
